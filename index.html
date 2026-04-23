@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Pulse Pro</title>
+  <meta name="description" content="Professional study tracker UI connected to an existing Supabase database with dynamic forms and real results." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script defer src="./assets/js/config.js"></script>
+  <script defer src="./assets/js/app.js"></script>
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+  <div class="bg-grid"></div>
+
+  <main class="shell">
+    <section id="loginScreen" class="login-screen">
+      <div class="login-panel hero-card glass">
+        <div class="hero-copy">
+          <span class="eyebrow">Existing database powered study tracker</span>
+          <h1>Study Pulse Pro</h1>
+          <p>
+            Login with your real Supabase user. The dashboard reads your study catalog, form rules,
+            and saved results from the existing database tables already created in Supabase.
+          </p>
+
+          <div class="hero-grid">
+            <article class="mini-feature">
+              <strong>Dynamic forms</strong>
+              <span>Forms are loaded from your existing <code>form_schemas</code> and <code>form_fields</code>.</span>
+            </article>
+            <article class="mini-feature">
+              <strong>Real catalog</strong>
+              <span>Study items come from <code>study_items</code> and platform data from <code>platforms</code>.</span>
+            </article>
+            <article class="mini-feature">
+              <strong>Real save path</strong>
+              <span>Every entry is saved into the correct existing result table based on <code>schema_name</code>.</span>
+            </article>
+            <article class="mini-feature">
+              <strong>Clean labels</strong>
+              <span>Users see simple labels only. System metadata stays hidden and is saved automatically.</span>
+            </article>
+          </div>
+
+          <div class="hero-stats">
+            <div><strong id="heroTopicCount">Real DB</strong><span>existing catalog</span></div>
+            <div><strong>No demo mode</strong><span>database login only</span></div>
+          </div>
+        </div>
+
+        <div class="auth-card glass">
+          <div class="auth-head">
+            <span class="status-pill" id="authStatusPill">Database login only</span>
+            <span class="muted">Supabase session</span>
+          </div>
+          <h2>Sign in</h2>
+          <p class="muted">Use your real database email and password. Demo mode is removed.</p>
+
+          <form id="loginForm" class="stack">
+            <label class="field">
+              <span>Email</span>
+              <input type="email" name="email" placeholder="sam@gmail.com" required />
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <input type="password" name="password" placeholder="Your password" required />
+            </label>
+            <button class="btn btn-primary" type="submit">Sign in</button>
+            <p class="muted small">Current date and time are saved automatically by the database. They are not asked in the forms.</p>
+          </form>
+
+          <div class="note-card">
+            <strong>Connected to your existing schema</strong>
+            <p class="muted">This build uses the existing master tables, result tables, and views from your Supabase setup.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="appScreen" class="app-screen hidden">
+      <header class="topbar glass">
+        <div>
+          <span class="eyebrow">Personal study command center</span>
+          <h2 id="viewTitle">Dashboard</h2>
+          <p class="muted" id="viewSubtitle">Enter only the fields required for the selected study item. Date and time are auto-saved.</p>
+        </div>
+        <div class="topbar-right">
+          <div class="metric-pill">
+            <span>Catalog</span>
+            <strong id="catalogCount">0</strong>
+          </div>
+          <div class="metric-pill">
+            <span>Entries</span>
+            <strong id="topEntryCount">0</strong>
+          </div>
+          <div class="metric-pill">
+            <span>User</span>
+            <strong id="topUserLabel">Not signed in</strong>
+          </div>
+        </div>
+      </header>
+
+      <section id="view-dashboard" class="view active"></section>
+      <section id="view-results" class="view"></section>
+      <section id="view-performance" class="view"></section>
+      <section id="view-account" class="view"></section>
+
+      <nav class="bottom-nav glass">
+        <button class="nav-item active" data-view="dashboard" type="button"><span>🏠</span><small>Dashboard</small></button>
+        <button class="nav-item" data-view="results" type="button"><span>📄</span><small>Results</small></button>
+        <button class="nav-item" data-view="performance" type="button"><span>📈</span><small>Performance</small></button>
+        <button class="nav-item" data-view="account" type="button"><span>👤</span><small>Account</small></button>
+      </nav>
+    </section>
+  </main>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot"></div>
+</body>
+</html>
